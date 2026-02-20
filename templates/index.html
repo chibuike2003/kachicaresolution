@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kachi Care Solutions | Your Health and Medical Solutions</title>
+    <link rel="icon" href="../static/logo.jpeg" type="image/jpeg">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --primary-blue: #004aad;
+            --deep-blue: #002d6b;
+            --accent-gold: #ffc107;
+            --light-bg: #f4f7f6;
+            --success-green: #28a745;
+        }
+
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; background-color: #fff; }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .loader-logo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            animation: rotateLogo 4s linear infinite;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        @keyframes rotateLogo {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .welcome-text span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 0 6px;
+        }
+
+        .animate-word { animation: wordFadeIn 0.5s forwards; }
+        @keyframes wordFadeIn { to { opacity: 1; transform: translateY(0); } }
+
+        /* --- FLOATING SOCIAL SIDEBAR --- */
+        .social-sidebar {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .social-sidebar a {
+            width: 45px;
+            height: 45px;
+            background: var(--primary-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .social-sidebar a:hover {
+            background: var(--accent-gold);
+            transform: scale(1.1);
+        }
+
+        /* --- NAVIGATION & BUTTONS --- */
+        .navbar-brand img { height: 55px; border-radius: 8px; }
+        
+        .btn-donate-nav { 
+            background: var(--success-green); 
+            color: white;
+            border: none; 
+            padding: 10px 25px; 
+            border-radius: 50px; 
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+        .btn-donate-nav:hover { background: #218838; color: white; transform: scale(1.05); }
+
+        /* --- HERO --- */
+        .hero-section {
+            height: 90vh;
+            background: linear-gradient(rgba(0,45,107,0.8), rgba(0,45,107,0.8)), url('https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=1470') center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        /* --- VIDEO SECTION --- */
+        .video-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: #000;
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+        }
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- CARDS & FOOTER --- */
+        .impact-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.4s;
+            border-bottom: 5px solid transparent;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .impact-card:hover { transform: translateY(-10px); border-color: var(--accent-gold); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+
+        .footer { background: #0a0a0a; color: #fff; padding: 80px 0 20px; }
+        .handle-badge { background: rgba(255,255,255,0.1); padding: 5px 15px; border-radius: 20px; border: 1px solid var(--accent-gold); display: inline-block; }
+        .email-link { color: var(--accent-gold); text-decoration: none; transition: 0.3s; }
+        .email-link:hover { color: #fff; }
+
+        .list-custom li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .list-custom i {
+            color: var(--success-green);
+            margin-top: 5px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <img src="../static/logo.jpeg" alt="Logo" class="loader-logo">
+        <div class="welcome-text" id="welcomeText">
+            <span>Welcome</span> <span>to</span> <span>Kachi</span> <span>Care</span> <span>Solutions</span>
+        </div>
+    </div>
+
+    <div class="social-sidebar d-none d-md-flex">
+        <a href="https://www.facebook.com/profile.php?id=61578314662021" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com/KachiCareSolutions" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="../static/logo.jpeg" alt="Kachicares" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="{{ url_for('home') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="{{ url_for('user_events') }}">Events</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="{{ url_for('announcements') }}">Announcements</a></li>
+
+                    <li class="nav-item"><a class="nav-link px-3 fw-medium" href="{{ url_for('contact') }}">Contact Us</a></li>
+                     {% if current_user.is_authenticated %}
+                        {% if current_user.is_authenticated and current_user.get_id() is defined and current_user.get_id() is not none and not current_user.is_anonymous and not current_user.is_admin %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a>
+                        </li>
+                        {% elif current_user.is_authenticated and current_user.is_admin %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('admin_dashboard') }}">Admin</a>
+                        </li>
+                        {% endif %}
+                        <li class="nav-item">
+                            <a class="btn btn-outline-danger" href="{{ url_for('logout') }}">Logout</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-primary" href="{{ url_for('signup') }}">Sign Up</a>
+                        </li>
+                    {% endif %}
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-donate-nav" data-bs-toggle="modal" data-bs-target="#donationModal">
+                            <i class="fas fa-heart me-2"></i>Donate
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section" id="home">
+        <div class="container text-center" data-aos="zoom-in">
+            <h1 class="display-3 fw-bold mb-4">KACHI CARE SOLUTIONS<br><span style="color: var(--accent-gold);">Your Health and Medical Solutions</span></h1>
+            <p class="lead mb-5 mx-auto" style="max-width: 800px;">A trusted home healthcare and community health organization delivering compassionate, professional, and accessible care directly to individuals and families.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#services" class="btn btn-donate-nav btn-lg px-5 py-3">Explore Our Care</a>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg rounded-5 px-4 d-none d-sm-inline-block">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="about">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&q=80&w=1470" class="img-fluid rounded-4 shadow-lg" alt="Healthcare">
+                        <div class="bg-primary text-white p-3 rounded-3 position-absolute bottom-0 end-0 m-3 shadow">
+                            <h5 class="mb-0">Safe & Reliable</h5>
+                            <small>Bridging the gap between hospitals and homes</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 ps-lg-5" data-aos="fade-left">
+                    <h6 class="text-primary fw-bold text-uppercase">Who We Are</h6>
+                    <h2 class="fw-bold mb-4 display-5">Healthcare Rooted in Empathy</h2>
+                    <p class="text-muted mb-4">Kachi Care Solutions is a medical services and community health organization committed to bringing quality healthcare services directly to people where they live, work, and belong.</p>
+                    
+                    <div class="bg-light p-4 rounded-3 mb-4 border-start border-primary border-4">
+                        <h5 class="fw-bold text-primary"><i class="fas fa-bullseye me-2"></i>Our Mission</h5>
+                        <p class="mb-0">To deliver quality healthcare and caregiving services rooted in empathy. We connect with every client as family, ensuring they feel valued, supported, and truly cared for through every stage of life.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light" id="services">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-5" data-aos="fade-up">What We Do</h2>
+                <div class="mx-auto" style="width: 80px; height: 4px; background: var(--accent-gold);"></div>
+                <p class="text-muted mt-3">Comprehensive health and caregiving solutions tailored to your needs.</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="impact-card">
+                        <div class="service-icon"><i class="fas fa-house-user text-white fs-3"></i></div>
+                        <h4 class="fw-bold">Home Healthcare</h4>
+                        <p class="small text-muted">Nursing care, doctor visits, IV therapy, and vital signs monitoring delivered at your doorstep to avoid hospital stress.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="impact-card">
+                        <div class="service-icon"><i class="fas fa-heartbeat text-white fs-3"></i></div>
+                        <h4 class="fw-bold">Elderly & Special Needs</h4>
+                        <p class="small text-muted">Skilled support for chronic conditions, daily living assistance, and emotional psychosocial support for vulnerable populations.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="impact-card">
+                        <div class="service-icon"><i class="fas fa-baby text-white fs-3"></i></div>
+                        <h4 class="fw-bold">Nanny & Childcare</h4>
+                        <p class="small text-muted">Professional, trained nannies ensuring children are safe and nurtured, supporting the busy schedules of working parents.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-white">
+        <div class="container py-5">
+            <div class="row align-items-center bg-deep-blue text-white rounded-5 overflow-hidden shadow-lg g-0">
+                <div class="col-lg-5">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=1470" class="img-fluid h-100" style="object-fit: cover; min-height: 400px;" alt="Caregiver Training">
+                </div>
+                <div class="col-lg-7 p-5">
+                    <h6 class="text-warning fw-bold text-uppercase">Career Development</h6>
+                    <h2 class="fw-bold mb-4">Caregiving & Healthcare Assistant Training</h2>
+                    <p class="mb-4">Equip yourself with practical, hands-on skills for professional caregiving. Our structured program prepares you to build employable skills locally and internationally.</p>
+                    <ul class="list-unstyled list-custom">
+                        <li><i class="fas fa-check-circle"></i> Work as a Professional Caregiver</li>
+                        <li><i class="fas fa-check-circle"></i> Serve as a Healthcare Assistant</li>
+                        <li><i class="fas fa-check-circle"></i> Support Elderly & Special Needs Clients</li>
+                        <li><i class="fas fa-check-circle"></i> Practical, hands-on workforce development</li>
+                    </ul>
+                    <a href="{{ url_for('contact') }}" class="btn btn-warning fw-bold px-4 py-2 mt-3">Learn More / Enroll</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light" id="impact">
+        <div class="container py-5">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h6 class="text-primary fw-bold text-uppercase">Community Impact</h6>
+                    <h2 class="fw-bold mb-4">Medical Outreach Programs</h2>
+                    <p class="text-muted">We are deeply committed to social impact. Our recent free medical outreach for the elderly in <strong>Surulere, Lagos State</strong> provided critical care to underserved populations.</p>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-white rounded shadow-sm border-start border-primary border-4">Free Consultations</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-white rounded shadow-sm border-start border-primary border-4">HIV & Hepatitis Screening</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-white rounded shadow-sm border-start border-primary border-4">Free Medications</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-white rounded shadow-sm border-start border-primary border-4">Health Education</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="video-container">
+                        <video controls poster="../static/logo.jpeg">
+                            <source src="../static/video1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-white">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-5">Why Kachi Care Solutions</h2>
+                <div class="mx-auto" style="width: 80px; height: 4px; background: var(--accent-gold);"></div>
+            </div>
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <i class="fas fa-user-check fa-3x text-primary mb-3"></i>
+                    <h5>Professional & Trained</h5>
+                    <p class="small text-muted">Our caregivers are certified professionals focused on dignity and respect.</p>
+                </div>
+                <div class="col-md-4">
+                    <i class="fas fa-clock fa-3x text-primary mb-3"></i>
+                    <h5>Flexible & Client-Centered</h5>
+                    <p class="small text-muted">We adapt our services to your family’s unique schedule and health needs.</p>
+                </div>
+                <div class="col-md-4">
+                    <i class="fas fa-hand-holding-heart fa-3x text-primary mb-3"></i>
+                    <h5>Compassion Driven</h5>
+                    <p class="small text-muted">We believe care should be where people are—not just in hospitals.</p>
+                </div>
+            </div>
+            
+            <div class="mt-5 p-5 bg-primary text-white text-center rounded-4 shadow">
+                <h4 class="italic">"Healthcare should not only be in hospitals. It should be where people are."</h4>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="donationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-primary text-white p-4">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-hand-holding-heart me-2"></i>Support Our Cause</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 p-md-5">
+                    <div class="bg-light p-4 rounded-3 border">
+                        <h6 class="fw-bold text-primary mb-3"><i class="fas fa-university me-2"></i>Bank Transfer Details</h6>
+                        <div class="d-flex justify-content-between mb-2"><span>Bank:</span><span class="fw-bold">United Bank for Africa (UBA)</span></div>
+                        <div class="d-flex justify-content-between mb-2"><span>Account Name:</span><span class="fw-bold">Kachicares Solution Foundation</span></div>
+                        <div class="d-flex justify-content-between mb-2"><span>Account Number:</span><span class="fw-bold">1026601438</span></div>
+                        <hr>
+                        <p class="small text-center text-muted mb-0">Confirm transfer to: <strong>kachicaresolutions@gmail.com</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<section class="py-5 bg-light" id="stories">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h6 class="text-primary fw-bold text-uppercase">Testimonials</h6>
+                <h2 class="fw-bold display-5">Success Stories</h2>
+                <div class="mx-auto mb-3" style="width: 80px; height: 4px; background: var(--accent-gold);"></div>
+                <p class="text-muted">Real stories from the families and individuals we have served.</p>
+            </div>
+
+            <div class="row g-4">
+                {% for story in success_stories %}
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ loop.index }}00">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                        <div class="card-body">
+                            <div class="mb-3 text-warning">
+                                <i class="fas fa-quote-left fa-2x opacity-25"></i>
+                            </div>
+                            
+                            <h5 class="fw-bold text-deep-blue mb-2">{{ story.title }}</h5>
+                            
+                            <p class="text-muted fst-italic mb-4">
+                                "{{ story.content[:150] }}{% if story.content|length > 150 %}...{% endif %}"
+                            </p>
+                            
+                            <hr class="opacity-10">
+                            
+                            <div class="d-flex align-items-center mt-auto">
+                                <div class="avatar-circle me-3 bg-primary text-white d-flex align-items-center justify-content-center rounded-circle" style="width: 45px; height: 45px;">
+                                    <span class="fw-bold">{{ story.author.username[0] | upper }}</span>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">{{ story.author.username }}</h6>
+                                    <small class="text-muted">{{ story.date_posted.strftime('%B %Y') }}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="col-12 text-center">
+                    <div class="p-5 bg-white rounded-4 shadow-sm">
+                        <i class="fas fa-feather fa-3x text-light mb-3"></i>
+                        <p class="text-muted">No success stories have been shared yet. Be the first to tell yours!</p>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-primary rounded-pill px-4">Share Your Story</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            {% if success_stories %}
+            <div class="text-center mt-5">
+                <a href="{{ url_for('contact') }}" class="btn btn-outline-primary rounded-pill px-5 py-2 fw-bold">
+                    View More Experiences
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <style>
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+        }
+        .avatar-circle {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+    </style>
+
+
+    <section class="py-5 bg-light" id="events">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-5">Latest Events</h2>
+                <div class="mx-auto" style="width: 80px; height: 4px; background: var(--accent-gold);"></div>
+            </div>
+            <div class="row g-4">
+                {% for event in latest_events %}
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="{{ loop.index }}00">
+                    <div class="service-item bg-white rounded d-flex flex-column align-items-center justify-content-center text-center p-4">
+                        <div class="service-icon mb-3">
+                            <i class="fa fa-calendar-alt text-white"></i>
+                        </div>
+                        <h4 class="mb-3">{{ event.title }}</h4>
+                        <p class="mb-3 text-muted">
+                            {{ event.description[:120] }}{% if event.description|length > 120 %}...{% endif %}
+                        </p>
+                        <small class="text-primary fw-bold">📅 {{ event.event_date.strftime('%B %d, %Y') }}</small>
+                        <a class="btn btn-primary rounded-pill mt-3 px-4" href="{{ url_for('user_events') }}">
+                            View Details <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+                {% else %}
+                <div class="col-12">
+                    <p class="text-center text-muted">No events available at the moment.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="about">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&q=80&w=1470" class="img-fluid rounded-4 shadow-lg" alt="Healthcare">
+                </div>
+                <div class="col-lg-6 ps-lg-5" data-aos="fade-left">
+                    <h6 class="text-primary fw-bold text-uppercase">Who We Are</h6>
+                    <h2 class="fw-bold mb-4 display-5">Healthcare Rooted in Empathy</h2>
+                    <p class="text-muted">Kachi Care Solutions is committed to bringing quality healthcare services directly to people where they live and work.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<section class="py-5 bg-white" id="faq">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-5" data-aos="fade-up">
+                        <h6 class="text-primary fw-bold text-uppercase">Got Questions?</h6>
+                        <h2 class="fw-bold display-5">Frequently Asked Questions</h2>
+                        <div class="mx-auto mb-3" style="width: 80px; height: 4px; background: var(--accent-gold);"></div>
+                        <p class="text-muted">Find quick answers to common inquiries about our caregiving services and training programs.</p>
+                    </div>
+
+                    <div class="accordion accordion-flush shadow-sm rounded-4 overflow-hidden" id="faqAccordion">
+                        
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    What geographic areas do you cover for home healthcare?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted pb-4">
+                                    We primarily serve clients within <strong>Lagos State</strong>, including Surulere, Lekki, Ikeja, and surrounding areas. For special medical assignments, we can discuss arrangements for locations outside these zones.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    How do you verify the quality of your caregivers?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted pb-4">
+                                    Every caregiver at Kachi Care Solutions undergoes a rigorous screening process, including background checks, verification of medical certifications, and specialized internal training to ensure they meet our high standards of empathy and professionalism.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Is the Caregiving Training Program open to beginners?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted pb-4">
+                                    Yes! Our training program is designed for both beginners looking to start a career in healthcare and existing healthcare assistants looking to upgrade their practical skills for local or international opportunities.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    Can I request a specific type of nurse or nanny?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted pb-4">
+                                    Absolutely. We match our staff based on the specific health needs and personality requirements of your family. During our initial consultation, we assess your needs to ensure the best possible fit.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    How can I support your free medical outreach programs?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted pb-4">
+                                    You can support our community work through financial donations via our "Donate" button, or by volunteering your medical expertise during our scheduled outreach events in communities like Surulere.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        /* Custom styles to match your theme */
+        .accordion-button:not(.collapsed) {
+            background-color: #f8faff;
+            color: var(--primary-blue);
+            box-shadow: none;
+        }
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: rgba(0,74,173,0.1);
+        }
+        .accordion-item {
+            border-left: 1px solid #dee2e6;
+            border-right: 1px solid #dee2e6;
+        }
+        .accordion-item:first-of-type {
+            border-top: 1px solid #dee2e6;
+        }
+    </style>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-4 text-center text-md-start">
+                    <img src="../static/logo.jpeg" alt="Logo" class="rounded-3 mb-3" height="70">
+                    <h5 class="fw-bold">Kachi Care Solutions</h5>
+                    <p class="small opacity-75">Delivering compassionate and professional healthcare directly to your home.</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="fw-bold mb-3">Contact Us</h5>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2 text-warning"></i> 44 Ogunlana Drive, Surulere, Lagos</p>
+                    <p class="mb-1"><i class="fas fa-phone-alt me-2 text-warning"></i> 07060654202</p>
+                    <p><i class="fas fa-envelope me-2 text-warning"></i> <a href="mailto:kachicaresolutions@gmail.com" class="email-link">kachicaresolutions@gmail.com</a></p>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <h5 class="fw-bold mb-3">Follow Us</h5>
+                    <div class="d-flex justify-content-center justify-content-md-end gap-3">
+                        <a href="https://www.facebook.com/profile.php?id=61578314662021" target="_blank" class="text-white fs-4"><i class="fab fa-facebook"></i></a>
+                        <a href="https://instagram.com/KachiCareSolutions" target="_blank" class="text-white fs-4"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5 opacity-25">
+            <p class="text-center mt-4 small opacity-50">&copy; 2026 Kachi Care Solutions. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        window.addEventListener('load', () => {
+            const words = document.querySelectorAll('.welcome-text span');
+            words.forEach((word, index) => { setTimeout(() => { word.classList.add('animate-word'); }, index * 400); });
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                setTimeout(() => { preloader.style.display = 'none'; }, 1000);
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
